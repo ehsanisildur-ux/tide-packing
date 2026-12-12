@@ -51,7 +51,9 @@ def test_validator_rejects_nonminimal_and_infeasible_results(direct_vm, contract
 
 def test_validator_reacquires_material_readings(direct_vm, contract):
     supply(direct_vm)
-    contract.publish(STATION, DAY, 2, 1)
+    audit = contract.publish(STATION, DAY, 2, 1)
+    forged = {**audit, "samples_mm": [-500.0] + audit["samples_mm"][1:]}
+    assert direct_vm.run_validator(leader_result=json.dumps(forged)) is False
     supply(direct_vm, lambda data: data["data"][0].update(v="-0.5"))
     assert direct_vm.run_validator() is True
     supply(direct_vm, lambda data: data["data"][10].update(v="0.099"))

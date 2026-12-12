@@ -137,7 +137,9 @@ class TidePacking(gl.Contract):
             if not isinstance(claimed, dict):
                 return False
             levels = claimed.pop("levels_mm", None)
-            return observed == claimed and _verify_levels(levels, _peaks(observed["samples_mm"], width), width + idle)
+            if json.dumps(observed, sort_keys=True) != json.dumps(claimed, sort_keys=True):
+                return False
+            return _verify_levels(levels, _peaks(observed["samples_mm"], width), width + idle)
 
         result = gl.vm.run_nondet_unsafe(leader, validator)
         self.audits[key] = result
