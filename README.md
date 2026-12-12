@@ -6,6 +6,8 @@
 
 [Contract](contracts/tide_packing.py) · [Tests](tests/direct) · [Submission](SUBMISSION.md)
 
+[StudioNet contract](https://explorer-studio.genlayer.com/address/0x413a16Cc7D01Fff94ff27cf3dE1EeE8cC03a6Ad4) · [Finalized proof](proofs/studionet.json) · [Hosted deployment](https://github.com/ehsanisildur-ux/tide-packing/actions/runs/49019584813)
+
 TidePacking publishes a capacity frontier for a historical NOAA station day. For each possible number of equal-length windows with a specified recovery gap, the frontier gives the lowest ceiling that fits that many windows. A research team can audit a sampling protocol against the whole day and reuse the same frontier when its target count changes.
 
 ```mermaid
@@ -46,6 +48,11 @@ The demo uses Boston station `8443970` on March 1, 2024, with six samples per wi
 | 12 | 1,373 | 11 |
 | 24 | 2,625 | 23 |
 
+| Finalized StudioNet transaction | Agree votes |
+| --- | ---: |
+| [Deploy](https://explorer-studio.genlayer.com/tx/0x9d938536d0b064b8c86efa6af3cfd259a3bf47850a1d8fc3ac7f9b948c7bb1f2) | 3/5 |
+| [Publish Boston audit](https://explorer-studio.genlayer.com/tx/0xcc4439b7462199c4d25d047cdab11a9cab7d197ba00a70b697f85c6a974dd6e4) | 3/5 |
+
 ## Reproduce
 
 ```sh
@@ -55,4 +62,7 @@ genvm-lint check contracts/tide_packing.py
 python -m pytest tests/direct -q
 npm ci
 npm run preflight
+npm run verify
 ```
+
+`npm run verify` performs read-only checks of the exact deployed source, finality, votes, all measurements and frontier values, and four schedule queries. [GenVM lint and eight tests](https://github.com/ehsanisildur-ux/tide-packing/actions/runs/49019351748)
